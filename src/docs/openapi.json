@@ -214,6 +214,24 @@
         }
       }
     },
+    "/productos": {
+      "get": {
+        "tags": ["Catálogo"],
+        "summary": "Busca productos por nombre o marca, y filtra por categoría",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "name": "buscar", "in": "query", "description": "Texto a buscar en el nombre o la marca (2 a 60 caracteres)", "schema": { "type": "string" } },
+          { "name": "categoriaId", "in": "query", "schema": { "type": "integer", "minimum": 1 } },
+          { "name": "pagina", "in": "query", "schema": { "type": "integer", "minimum": 1, "default": 1 } },
+          { "name": "limite", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 50, "default": 20 } }
+        ],
+        "responses": {
+          "200": { "description": "Resultados de la búsqueda", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PaginaProductos" } } } },
+          "400": { "description": "Búsqueda muy corta o muy larga", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } },
+          "401": { "description": "Falta el token o no es válido", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } }
+        }
+      }
+    },
     "/productos/{id}": {
       "get": {
         "tags": [

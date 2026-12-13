@@ -1,5 +1,5 @@
 import { query } from '../db.js';
-import { noEncontrado } from '../errores.js';
+import { noEncontrado, peticionInvalida } from '../errores.js';
 import { idDeRuta, paginacion } from '../validaciones.js';
 
 const SELECT_PRODUCTO = `
@@ -64,6 +64,42 @@ const getProductosDeCategoria = async (req, res) => {
   });
 };
 
+// GET /api/v1/productos?buscar=arroz&categoriaId=1&pagina=1&limite=20
+// Busca por nombre o marca; los dos filtros son opcionales.
+const getProductos = async (req, res) => {
+  const { pagina, limite, desplazamiento } = paginacion(req.query);
+  const condiciones = ['p.activo'];
+  const valores = [];
+
+  if (req.query.buscar !== undefined) {
+    const texto = String(req.query.buscar).trim();
+    if (texto.length < 2 || texto.length > 60) {
+      throw peticionInvalida('La búsqueda debe tener entre 2 y 60 caracteres');
+    }
+    valores.push(`%${texto}%`);
+    condiciones.push(`(p.nombre ILIKE $${valores.length} OR p.marca ILIKE $${valores.length})`);
+  }
+
+  if (req.query.categoriaId !== undefined) {
+    valores.push(idDeRuta(req.query.categoriaId, 'categoriaId'));
+    condiciones.push(`p.categoria_id = $${valores.length}`);
+  }
+
+  const filtro = `WHERE ${condiciones.join(' AND ')}`;
+  const [productos, conteo] = await Promise.all([
+    query(`${SELECT_PRODUCTO} ${filtro} ORDER BY p.nombre LIMIT $${valores.length + 1} OFFSET $${valores.length + 2}`,
+      [...valores, limite, desplazamiento]),
+    query(`SELECT COUNT(*)::int AS total FROM productos p ${filtro}`, valores),
+  ]);
+
+  res.status(200).json({
+    pagina,
+    limite,
+    total: conteo.rows[0].total,
+    productos: productos.rows.map(aProducto),
+  });
+};
+
 // GET /api/v1/productos/:id
 const getProducto = async (req, res) => {
   const id = idDeRuta(req.params.id);
@@ -76,4 +112,4 @@ const getProducto = async (req, res) => {
   res.status(200).json(aProducto(rows[0]));
 };
 
-export { getCategorias, getProductosDeCategoria, getProducto, SELECT_PRODUCTO, aProducto };
+export { getCategorias, getProductosDeCategoria, getProductos, getProducto, SELECT_PRODUCTO, aProducto };

@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import authRoutes from './auth.routes.js';
 import { query } from '../db.js';
 
 const router = Router();
@@ -9,5 +10,6 @@ router.get('/salud', async (req, res) => {
   res.status(200).json({ estado: 'ok', baseDeDatos: 'ok', hora: new Date().toISOString() });
 });
 
+router.use(authRoutes);
 
 export default router;

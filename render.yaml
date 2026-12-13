@@ -1,0 +1,31 @@
+# Blueprint de Render: crea la API y la base PostgreSQL con un solo clic.
+services:
+  - type: web
+    name: api-pedidos-el-granero
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm ci --omit=dev
+    # initDb crea las tablas si no existen y carga los datos de ejemplo solo la primera vez.
+    startCommand: npm run db:init && npm start
+    healthCheckPath: /api/v1/salud
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: el-granero-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: INTERNAL_API_KEY
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 8h
+
+databases:
+  - name: el-granero-db
+    plan: free
+    region: oregon
+    databaseName: el_granero
+    postgresMajorVersion: "16"

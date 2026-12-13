@@ -1,0 +1,40 @@
+{
+  "name": "api-pedidos-el-granero",
+  "version": "1.0.0",
+  "description": "API REST de pedidos para la app móvil de Abarrotes El Granero del Centro (Proyecto integrador UVM)",
+  "type": "module",
+  "main": "index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "db:init": "node scripts/initDb.js",
+    "db:reset": "node scripts/initDb.js --reset",
+    "test": "node --test --test-concurrency=1 \"test/*.test.js\""
+  },
+  "keywords": [
+    "api",
+    "rest",
+    "express",
+    "postgresql",
+    "jwt"
+  ],
+  "author": "Alejandro Medina Martínez y Yossmara Noelia Flores Reynoso",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.23.1",
+    "swagger-ui-express": "^5.0.1"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2"
+  }
+}

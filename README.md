@@ -65,6 +65,7 @@ Todas las rutas empiezan con `/api/v1` y, salvo el login y `/salud`, piden el he
 | POST | `/auth/login` | Inicia sesión y regresa el token |
 | GET | `/categorias` | Lista las categorías |
 | GET | `/categorias/{id}/productos` | Productos de una categoría (`?pagina=&limite=`) |
+| GET | `/productos` | Buscar productos por nombre o marca (`?buscar=&categoriaId=&pagina=&limite=`) |
 | GET | `/productos/{id}` | Detalle de un producto |
 | GET | `/carrito` | Ver el carrito |
 | POST | `/carrito/productos` | Agregar un producto |

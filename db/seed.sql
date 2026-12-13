@@ -22,3 +22,18 @@ INSERT INTO productos (categoria_id, nombre, marca, presentacion, precio, unidad
   ((SELECT id FROM categorias WHERE nombre = 'Refrescos y bebidas'), 'Agua purificada 1.5 L',   'Manantial', 'Paquete con 8 piezas',  96.00,  200, 'https://placehold.co/400x400?text=Agua'),
   ((SELECT id FROM categorias WHERE nombre = 'Artículos de limpieza'), 'Detergente en polvo 1 kg', 'Limpiax', 'Bolsa con 10 piezas', 365.00, 40, 'https://placehold.co/400x400?text=Detergente'),
   ((SELECT id FROM categorias WHERE nombre = 'Artículos de limpieza'), 'Cloro 950 ml',             'Limpiax', 'Caja con 15 piezas',  210.00, 3,  'https://placehold.co/400x400?text=Cloro');
+
+-- Más productos para que todas las categorías tengan algo que mostrar.
+INSERT INTO productos (categoria_id, nombre, marca, presentacion, precio, unidades_disponibles, imagen_url) VALUES
+  ((SELECT id FROM categorias WHERE nombre = 'Lácteos'),          'Queso panela 400 g',           'La Vaquita',  'Caja con 10 piezas',    560.00, 18,  'https://placehold.co/400x400?text=Queso'),
+  ((SELECT id FROM categorias WHERE nombre = 'Lácteos'),          'Yogur bebible de fresa 1 L',   'La Vaquita',  'Caja con 8 piezas',     296.00, 35,  'https://placehold.co/400x400?text=Yogur'),
+  ((SELECT id FROM categorias WHERE nombre = 'Perecederos'),      'Huevo blanco',                 'Granja Sol',  'Caja con 360 piezas',  1150.00, 12,  'https://placehold.co/400x400?text=Huevo'),
+  ((SELECT id FROM categorias WHERE nombre = 'Perecederos'),      'Jamón de pavo 1 kg',           'Del Rancho',  'Caja con 6 piezas',     780.00, 20,  'https://placehold.co/400x400?text=Jamon'),
+  ((SELECT id FROM categorias WHERE nombre = 'Perecederos'),      'Pan de caja grande',           'Horno Real',  'Charola con 10 piezas', 420.00, 30,  'https://placehold.co/400x400?text=Pan'),
+  ((SELECT id FROM categorias WHERE nombre = 'Refrescos y bebidas'), 'Jugo de naranja 1 L',       'Huerta Fresca', 'Caja con 12 piezas',  348.00, 50,  'https://placehold.co/400x400?text=Jugo'),
+  ((SELECT id FROM categorias WHERE nombre = 'Higiene personal'), 'Papel higiénico 4 rollos',     'Suavecito',   'Bulto con 12 paquetes', 540.00, 40,  'https://placehold.co/400x400?text=Papel'),
+  ((SELECT id FROM categorias WHERE nombre = 'Higiene personal'), 'Shampoo 750 ml',               'Brillo',      'Caja con 12 piezas',    690.00, 22,  'https://placehold.co/400x400?text=Shampoo'),
+  ((SELECT id FROM categorias WHERE nombre = 'Higiene personal'), 'Pasta dental 100 ml',          'Sonrisa',     'Caja con 24 piezas',    432.00, 28,  'https://placehold.co/400x400?text=Pasta+dental'),
+  ((SELECT id FROM categorias WHERE nombre = 'Botanas y dulces'), 'Papas fritas sal 45 g',        'Crujis',      'Caja con 30 bolsas',    330.00, 60,  'https://placehold.co/400x400?text=Papas'),
+  ((SELECT id FROM categorias WHERE nombre = 'Botanas y dulces'), 'Galletas marías 170 g',        'La Molienda', 'Caja con 24 paquetes',  384.00, 45,  'https://placehold.co/400x400?text=Galletas'),
+  ((SELECT id FROM categorias WHERE nombre = 'Botanas y dulces'), 'Chocolate en barra 40 g',      'Cacaotito',   'Exhibidor con 20 piezas', 260.00, 33, 'https://placehold.co/400x400?text=Chocolate');

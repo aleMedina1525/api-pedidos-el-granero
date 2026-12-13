@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import authRoutes from './auth.routes.js';
+import catalogoRoutes from './catalogo.routes.js';
 import { query } from '../db.js';
 
 const router = Router();
@@ -11,5 +12,6 @@ router.get('/salud', async (req, res) => {
 });
 
 router.use(authRoutes);
+router.use(catalogoRoutes);
 
 export default router;

@@ -20,6 +20,8 @@ CREATE TABLE IF NOT EXISTS productos (
 );
 
 CREATE INDEX IF NOT EXISTS idx_productos_categoria ON productos (categoria_id);
+-- El nombre no se repite; así la carga de datos de ejemplo puede saltarse los que ya existen.
+CREATE UNIQUE INDEX IF NOT EXISTS idx_productos_nombre ON productos (nombre);
 
 CREATE TABLE IF NOT EXISTS clientes (
   id              SERIAL PRIMARY KEY,

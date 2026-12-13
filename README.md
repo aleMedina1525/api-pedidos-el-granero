@@ -4,8 +4,8 @@ Servicio web REST para que los clientes de **Abarrotes El Granero del Centro** (
 Proyecto integrador de *Tecnologías de Construcción de Servicios Web*, UVM) consulten el catálogo,
 armen su carrito y hagan pedidos desde una app Android.
 
-- **Producción:** _pendiente de publicar en Render_
-- **Documentación interactiva (Swagger):** `/api/docs`
+- **Producción:** https://api-pedidos-el-granero.onrender.com
+- **Documentación interactiva (Swagger):** https://api-pedidos-el-granero.onrender.com/api/docs
 
 ## Tecnologías
 

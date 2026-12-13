@@ -1,4 +1,4 @@
-// Crea las tablas y, si la base está vacía, carga los datos de ejemplo.
+// Crea las tablas y carga los datos de ejemplo que todavía no existan.
 // Uso: node scripts/initDb.js          (no borra nada)
 //      node scripts/initDb.js --reset  (borra todo y vuelve a empezar)
 import { readFile } from 'node:fs/promises';
@@ -13,33 +13,42 @@ const clientesDePrueba = [
 ];
 const contrasenaDePrueba = 'Granero2026!';
 
+const contarProductos = async () => {
+  const { rows } = await pool.query('SELECT COUNT(*)::int AS total FROM productos');
+  return rows[0].total;
+};
+
 const inicializar = async ({ reset = false } = {}) => {
   if (reset) {
     await pool.query('DROP TABLE IF EXISTS pedido_productos, pedidos, carrito_productos, clientes, productos, categorias CASCADE');
   }
   await pool.query(await leer('schema.sql'));
 
-  const { rows } = await pool.query('SELECT COUNT(*)::int AS total FROM categorias');
-  if (rows[0].total > 0) return false;
+  const antes = await contarProductos();
 
-  await pool.query(await leer('seed.sql'));
+  // Cada INSERT del seed se salta los registros que ya existen. Así, si alguien agrega
+  // productos nuevos al seed, se cargan en el siguiente despliegue sin borrar nada.
+  const seed = (await leer('seed.sql')).replace(/;(\s*)$/gm, ' ON CONFLICT DO NOTHING;$1');
+  await pool.query(seed);
+
   const hash = await bcrypt.hash(contrasenaDePrueba, 10);
   for (const c of clientesDePrueba) {
     await pool.query(
       `INSERT INTO clientes (nombre_negocio, contacto, correo, contrasena_hash, telefono, direccion)
-       VALUES ($1, $2, $3, $4, $5, $6)`,
+       VALUES ($1, $2, $3, $4, $5, $6)
+       ON CONFLICT (correo) DO NOTHING`,
       [c.negocio, c.contacto, c.correo, hash, c.telefono, c.direccion],
     );
   }
-  return true;
+  return (await contarProductos()) - antes;
 };
 
 const seCorrioDirecto = process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href;
 if (seCorrioDirecto) {
   const reset = process.argv.includes('--reset');
   inicializar({ reset })
-    .then((cargoDatos) => {
-      console.log(cargoDatos ? 'Base de datos lista con datos de ejemplo.' : 'Base de datos lista (ya tenía datos).');
+    .then((nuevos) => {
+      console.log(`Base de datos lista. Productos nuevos cargados: ${nuevos}.`);
     })
     .catch((error) => {
       console.error('No se pudo inicializar la base de datos:', error.message);
